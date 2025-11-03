@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernandez Bank App 2.0</title>
+  <link href="img/letter-f_11350308.png" rel="icon" type="image/x-icon" />
+  <link rel="stylesheet" href="style.css">
+  <script src="js/jquery-3.7.1.js"></script>
+  <script src="js/script.js"></script>
+  <script src="https://kit.fontawesome.com/adc6dbe308.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Bank Advertisement -->
+  <div id="entry-ads">
+    <div id="entrys">
+      <div class="entry-ads-Theme">
+        <img src="img/letter-f_11350308.png" alt="">
+        <p>Fernandez Bank App</p>
+      </div>
+      <div id="entry-ads-text">
+        <p>Banking That Suites Your
+        <p id="special-text">Lifestyle</p>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bank forms: contains the login and sign-up form -->
+  <div id="form">
+    <div id="login-message">
+      <div class="login-message" id="login-successful">
+        <p class="login-message-bold-text">✅ LOGIN SUCCESSFUL</p>
+      </div>
+      <div class="login-message" id="login-unsuccessful">
+        <p class="login-message-bold-text">❌ LOGIN FAILED</p>
+        <p>Invalid Password/Username</p>
+      </div>
+      <div class="login-message" id="nin-message">
+        <p class="login-message-bold-text">❌ NIN INVALID.</p>
+        <p>MUST CONTAIN 11 CHARACTERS</p>
+      </div>
+    </div>
+
+    <!-- CHANGE: Re-structured this to be dynamic. JS will now inject the success message here. -->
+    <div id="sign-up-message-blur">
+      <div class="alert" role="alert">
+        <h4 class="alert-heading"></h4> <!-- JS will fill this -->
+        <p></p> <!-- JS will fill this -->
+      </div>
+    </div>
+
+    <div class="entry-ads-Theme">
+      <img src="img/letter-f_11350308.png" alt="">
+      <p> Fernandez Bank App</p>
+    </div>
+
+    <!-- Login form -->
+    <div id="login">
+      <div id="signs-buttons">
+        <div class="signs" id="sign-in">
+          <p>LOG IN</p>
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </div>
+        <div class="signs" id="sign-up">
+          <p>SIGN UP</p>
+          <img src="img/add-user_9977205.png" alt="" class="sign-up-icon">
+        </div>
+      </div>
+
+      <form id="form-one">
+        <div class="inputs">
+          <div class="form-icons">
+            <i class="fa-regular fa-user"></i>
+          </div>
+          <input type="text" placeholder="USERNAME" id="username1" required> <!-- Added required -->
+        </div>
+        <div class="inputs">
+          <div class="form-icons">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <input type="password" placeholder="PASSWORD" id="password1" required> <!-- Added required -->
+        </div>
+        <div>
+          <button type="submit" class="inputs" id="sign-in-button"> SIGN IN</button>
+          <div id="login-faq">
+            <p><a href="#">Forget password?</a></p>
+            <div>
+              <div class=" checkbox-wrapper-19">
+                <input type="checkbox" id="cbtest-19" />
+                <label for="cbtest-19" class="check-box"></label>
+              </div>
+              <p>Remember Me</p>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- sign-up form -->
+    <div id="signIn">
+      <div id="signs-buttons">
+        <div class="signs" id="sign-in2">
+          <p>LOG IN</p>
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </div>
+        <div class="signs" id="sign-up2">
+          <p>SIGN UP</p>
+          <img src="img/add-user_9977205.png" alt="" class="sign-up-icon">
+        </div>
+      </div>
+
+      <form id="form-two">
+        <div class="inputs">
+          <div class="form-icons">
+            <i class="fa-regular fa-user"></i>
+          </div>
+          <input type="text" placeholder="FULLNAME/USERNAME" id="username2" required>
+        </div>
+        <div class="inputs">
+          <div class="form-icons">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <input type="text" placeholder="MM/DD/YYYY (D.O.B)" id="date-of-birth" required>
+        </div>
+        <div class="inputs">
+          <div class="form-icons">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <input type="number" placeholder="NIN" id="nin" required>
+        </div>
+        <div class="inputs">
+          <div class="form-icons">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <input type="email" placeholder="EMAIL" id="email" required>
+        </div>
+        <div id="pwd">
+          <div class="inputs">
+            <div class="form-icons">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <input type="password" placeholder="PASSWORD" id="password2" required>
+          </div>
+          <span id="passwordValid">
+            <p class="pwd-text">Password must be Alphanumeric</p>
+            <p class="pwd-text">and must contain at least 8 character e.g Ademhi@10</p>
+          </span>
+        </div>
+
+        <button type="submit" class="inputs" id="sign-up-button"> SIGN UP <i
+            class="fa-solid fa-right-to-bracket"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="loader-container">
+    <img src="img/letter-f_11350308.png" alt="F Loader" class="f-loader">
+    <p>Loading</p>
+  </div>
+
+
+  <div id="bankPage">
+    <div id="Transaction-bar">
+      <div id="close-transactions-bar">
+        <p>x</p>
+      </div>
+      <div id="Transaction-bar-title">
+        <img src="img/letter-f_11350308.png" alt="">
+        <p>Fernandez Bank App</p>
+        <span id="transaction-type">
+          <p>Transactions</p>
+        </span>
+      </div>
+      <!-- CHANGE: Changed from a DIV to a FORM and added IDs to inputs for the JS to work -->
+      <form id="transaction-form">
+        <div class="Transactions-input">
+          <p>BANK NAME:</p>
+          <select id="recipient-bank" class="inputs-trans read-not">
+            <option value="1">FBA</option>
+            <option value="2">FlowCash</option>
+            <option value="3">Opay</option>
+            <option value="4">Palmpay</option>
+            <option value="5">Kuda</option>
+            <option value="6">FCMB</option>
+            <option value="7">Access Bank PLC</option>
+            <option value="8">First BANK</option>
+            <option value="9">UBA</option>
+            <option value="10">Sterling</option>
+            <option value="11">Fidelity</option>
+          </select>
+        </div>
+        <div class="Transactions-input">
+          <p>Amount:</p>
+          <input type="number" placeholder="e.g., 5000" class="inputs-trans" id="transaction-amount" required>
+        </div>
+        <div class="Transactions-input">
+          <p>Account Number:</p>
+          <input type="number" placeholder="e.g., 1234567890" class="inputs-trans acc read-not" id="recipient-account" required>
+        </div>
+        <button type="submit" class="inputs-trans">Pay</button>
+      </form>
+    </div>
+
+    <div id="unavailable-feature">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <p>Sorry, this feature is unavailable.</p>
+    </div>
+    <div id="unavailable-history">
+      <p>📜 Transactions History is Empty</p>
+      <p>Make some Transactions and check again.</p>
+    </div>
+    <div id="transaction-successfull" class="Transactions-message">
+      <p>✅ <span id="transaction-message-type">Transaction</span> SUCCESSFUL</p>
+    </div>
+    <div id="insufficient-funds" class="Transactions-message">
+      <p>❌ INSUFFICIENT FUNDS</p>
+    </div>
+
+    <div id="header">
+      <div id="welcome">
+        <img src="img/letter-f_11350308.png" alt="">
+        <div>
+          <p>Hi, <span class="name"></span>!</p>
+          <!-- CHANGE: Added a place to display the account number -->
+          <p id="account-info">Account: <strong id="account-number-display"></strong></p>
+        </div>
+      </div>
+
+      <div id="header-icons">
+        <div class="icons unavailable-feature">
+          <div class="circle"> <i class="fa-solid fa-question"></i> </div>
+          <p class="text-hide-responsiveness">Help</p>
+        </div>
+        <div class="icons">
+          <div id="Notifications" class="circle">
+            <div id="notify-num">
+              <p>2</p>
+            </div>
+            <i class="fa-solid fa-bell"></i>
+          </div>
+          <p class="text-hide-responsiveness">Notifications</p>
+        </div>
+        <div class="icons Profile-hide-responsiveness">
+          <div id="Profile" class="circle image-container">
+            <i class="fa-solid fa-circle-exclamation" id="fa-circle-exclamation"></i>
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <p class="name">Profile</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="Notifications-bar">
+      <div id="Notification-title">
+        <p>NOTIFICATIONS</p>
+      </div>
+      <p>Welcome to Fernandez Bank App!</p>
+      <p>Your account has been successfully set up.</p>
+    </div>
+
+    <div id="Profile-bar">
+      <div class="icons">
+        <div class="circle image-container">
+          <i class="fa-solid fa-pen pen"></i>
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <span class="name">
+          <p>Profile</p>
+        </span>
+        <input type="file" id="fileInput" accept="image/*" />
+      </div>
+    </div>
+
+    <div id="History-slide">
+      <div id="dashboard">
+        <section id="dashboard-section-1">
+          <div id="section1">
+            <div id="total-balance">
+              <i class="fa-solid fa-circle-check"></i>
+              <p>Total Balance</p>
+              <i class="fa-solid fa-eye"></i>
+              <i class="fa-solid fa-eye-slash"></i>
+            </div>
+
+            <div id="amount">
+              <!-- CHANGE: The JS will now target 'balance-amount' directly. Your show/hide logic still works on the parent divs. -->
+              <div id="money-hide">
+                ****
+              </div>
+              <div id="money-show">
+                 <span id="balance-amount">0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="section2">
+            <div id="Transaction">
+              <p>Transactions History </p>
+              <i class="fa-solid fa-greater-than"></i>
+            </div>
+            <div id="deposit">
+              <p>+ Add Money</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="dashboard-section-2">
+          <div class="icons" id="FBA">
+            <img src="img/letter-f_11350308.png" alt="">
+            <p>To FBA</p>
+          </div>
+          <div class="icons" id="Bank">
+            <i class="fa-solid fa-landmark"></i>
+            <p>To Bank</p>
+          </div>
+          <div class="icons" id="Withdraw">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+            <p>Withdraw</p>
+          </div>
+          <div class="icons" id="Transfer">
+            <i class="fa-solid fa-file-import"></i>
+            <p>Transfer</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- CHANGE: Removed the placeholder Lorem Ipsum. This div will be filled by JS. -->
+      <div id="history-list">
+        <!-- Transaction items will be inserted here by JavaScript -->
+      </div>
+    </div>
+
+    <section id="other-options">
+      <!-- (No changes needed in this section) -->
+      <div class="other-options-sec">
+        <div class="icons unavailable-feature"> <i class="fa-brands fa-airbnb"></i>
+          <p>Airtime</p>
+        </div>
+        <div class="icons unavailable-feature"> <i class="fa-solid fa-arrow-down-up-across-line"></i>
+          <p>Data</p>
+        </div>
+        <div class="icons unavailable-feature"> <i class="fa-solid fa-futbol"></i>
+          <p>Betting</p>
+        </div>
+        <div class="icons unavailable-feature"> <i class="fa-solid fa-tv"></i>
+          <p>TV</p>
+        </div>
+      </div>
+      <div class="other-options-sec">
+        <div class="icons unavailable-feature"> 
+          <img src="img/letter-f_11350308.png" alt="">
+          <p>Fwealth</p>
+        </div>
+        <div class="icons unavailable-feature"> <i class="fa-solid fa-money-bill-trend-up"></i>
+          <p>Refer$Earn</p>
+        </div>
+        <div class="icons unavailable-feature"> <i class="fa-solid fa-bolt"></i>
+          <p>Electricity</p>
+        </div>
+        <div class="icons unavailable-feature"> <i class="fa-solid fa-square-plus"></i>
+          <p>More</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="Advertisement">
+      <!-- (No changes needed in this section) -->
+      <div id="Biggest-Offers">
+        <p>Biggest Offers</p>
+      </div>
+      <div id="ad-1">
+        <div class="ads-icons"> <i class="fa-solid fa-tv"></i> </div>
+        <div class="ad-text">
+          <p>Subscribe Your TV</p>
+          <p class="ad-text-sub">Don't miss out Hottest drama</p>
+        </div>
+        <div class="ad-get unavailable-feature">
+          <p>Get</p>
+        </div>
+      </div>
+      <div id="ad-2">
+        <div class="ads-icons"> <i class="fa-solid fa-arrow-down-up-across-line"></i> </div>
+        <div class="ad-text">
+          <p>MTN Data Deals</p>
+          <p class="ad-text-sub">Don't miss out MTN specials. <br> Download myMTN app today.and get hot deals, Only on myMTN app.</p>
+        </div>
+        <div class="ad-get unavailable-feature">
+          <p>Get</p>
+        </div>
+      </div>
+      <div id="ad-3">
+        <div class="ads-icons"> <i class="fa-solid fa-money-bill-trend-up"></i> </div>
+        <div class="ad-text">
+          <p>Refer & Earn</p>
+          <p class="ad-text-sub">Refer Your friends, family and Neigbour and Earn Big</p>
+        </div>
+        <div class="ad-get unavailable-feature">
+          <p>Get</p>
+        </div>
+      </div>
+      <div id="ad-4">
+        <div class="ads-icons"> <i class="fa-solid fa-futbol"></i> </div>
+        <div class="ad-text">
+          <p>Betting</p>
+          <p class="ad-text-sub">Get 60% discount on Each betting payment. <br>You might win the bet with the discount
+            offer.....GET IT NOW!!!!</p>
+        </div>
+        <div class="ad-get unavailable-feature">
+          <p>Get</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="customer-service-gifs">
+      <img src="img/ZigiEmotions07-optimize.gif" alt="">
+    </div>
+   
+    <div class="chat-popup" id="chatBox">
+      <div class="chat-header">
+        Zigi Support 🤖
+        <button class="close-btn" id="closeChat">&times;</button>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-msg bot">Hello there! 👋<br>How can I assist you today?</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message..." />
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+
+    <footer>
+      <div id="footer-options">
+        <div class="icons unavailable-feature">
+          <div class="circle"> <i class="fa-solid fa-house"></i> </div>
+          <p>Home</p>
+        </div>
+        <div class="icons unavailable-feature">
+          <div class="circle"> <i class="fa-solid fa-medal"></i> </div>
+          <p>Rewards</p>
+        </div>
+        <div class="icons unavailable-feature">
+          <div class="circle"> <i class="fa-solid fa-coins"></i> </div>
+          <p>Finance</p>
+        </div>
+        <div class="icons unavailable-feature">
+          <div class="circle"><i class="fa-solid fa-credit-card"></i></div>
+          <p>Cards</p>
+        </div>
+        <div class="icons unavailable-feature">
+          <div class="circle"> <i class="fa-solid fa-user"></i></div>
+          <p>Me</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</body>
+
+</html>
